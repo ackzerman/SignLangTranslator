@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     HF_MODEL_ID: str = "Shawon16/VideoMAE_base_wlasl100_upto_avg"
     MULTILINGUAL_TRANSLATOR_MODEL: str = "facebook/nllb-200-distilled-600M"
     CHECKPOINT_PATH: str = "models/best_how2sign_continuous_model.pt"
+    PHOENIX_LOCAL_ASSETS: str = "models/phoenix_assets"
+    PHOENIX_MODEL_FAMILY: str = "Transformer"
+    PHOENIX_CHECKPOINT_NAME: str = "transformer"
+    PHOENIX_DECODER: str = "Gloss-only reranker"
     DEVICE: str = "auto"
 
     # Preprocessing & temporal sampling
@@ -41,7 +45,7 @@ class Settings(BaseSettings):
     INPUT_HEIGHT: int = 224
     NUM_FRAMES: int = 16
     MAX_CLIPS: int = 4
-    MIN_CONFIDENCE_THRESHOLD: float = 0.02
+    MIN_CONFIDENCE_THRESHOLD: float = 0.005
 
     # Upload validation & CORS
     MAX_UPLOAD_SIZE_MB: int = 100
@@ -72,6 +76,14 @@ class Settings(BaseSettings):
     @property
     def resolved_checkpoint_path(self) -> Path:
         path = Path(self.CHECKPOINT_PATH)
+        if not path.is_absolute():
+            backend_root = Path(__file__).resolve().parents[2]
+            path = backend_root / path
+        return path
+
+    @property
+    def resolved_phoenix_assets_dir(self) -> Path:
+        path = Path(self.PHOENIX_LOCAL_ASSETS)
         if not path.is_absolute():
             backend_root = Path(__file__).resolve().parents[2]
             path = backend_root / path

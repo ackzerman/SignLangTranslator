@@ -7,6 +7,7 @@ import torch
 
 from app.config.settings import Settings
 from app.ml.adapters.how2sign import How2SignModel
+from app.ml.adapters.phoenix_clip_lab import PhoenixGlossLabModel
 from app.ml.adapters.videomae_sign import VideoMAESignModel
 from app.ml.base import SignLanguageModel
 from app.ml.translator import GlossToEnglishTranslator, MultilingualTranslator
@@ -50,6 +51,8 @@ class ModelManager:
         try:
             if arch == "videomae_sign":
                 adapter: SignLanguageModel = VideoMAESignModel(self.settings, self.device)
+            elif arch == "phoenix_clip_lab":
+                adapter = PhoenixGlossLabModel(self.settings, self.device)
             elif arch == "how2sign_continuous":
                 adapter = How2SignModel(self.settings, self.device)
             else:

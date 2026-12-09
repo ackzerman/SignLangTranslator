@@ -179,7 +179,7 @@ def test_api_health_and_validation(tmp_path: Path, monkeypatch):
         monkeypatch.setattr(
             app.state.model_manager.multilingual_translator,
             "translate_from_english",
-            lambda text, code: "नमस्ते।" if code == "hi" else text,
+            lambda text, code, **kwargs: "नमस्ते।" if code == "hi" else text,
         )
         with open(mp4_path, "rb") as f:
             hi_resp = client.post(

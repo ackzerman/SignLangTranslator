@@ -87,10 +87,12 @@ class MultilingualTranslator:
             self._model.to(self._device)
             self._model.eval()
 
-    def translate_from_english(self, text: str, target_lang_code: str) -> str:
-        """Translate an English sentence into the requested target language."""
+    def translate_from_english(
+        self, text: str, target_lang_code: str, source_lang: str = "eng_Latn"
+    ) -> str:
+        """Translate text from `source_lang` (default English) into the target language."""
         code = (target_lang_code or "en").lower().strip()
-        if code == "en":
+        if code == "en" and source_lang == "eng_Latn":
             return text
 
         lang_meta = SUPPORTED_LANGUAGES.get(code)
@@ -101,6 +103,7 @@ class MultilingualTranslator:
         nllb_code = lang_meta["nllb_code"]
         forced_bos_id = self._tokenizer.convert_tokens_to_ids(nllb_code)
 
+        self._tokenizer.src_lang = source_lang
         inputs = self._tokenizer(text, return_tensors="pt").to(self._device)
         with torch.no_grad():
             generated = self._model.generate(

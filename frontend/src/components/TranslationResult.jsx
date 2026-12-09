@@ -42,7 +42,7 @@ export default function TranslationResult({ result, onReset, languages = [] }) {
           )}
           {typeof result.confidence === "number" && (
             <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-700">
-              Confidence: {Math.round(result.confidence * 100)}%
+              Confidence: {(result.confidence * 100).toFixed(1)}%
             </span>
           )}
           {typeof result.processing_time === "number" && (
